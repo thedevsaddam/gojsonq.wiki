@@ -20,8 +20,8 @@ func main() {
 	name := jq.Find("movies.[0].name")
 	fmt.Println("name: ", name) // name:  Pirates of the Caribbean
 
-	fsequel := jq.Reset().Find("movies.[0].sequels.[0]")
-	fmt.Println("first sequel: ", fsequel) // first sequel:  map[name:The Curse of the Black Pearl released:2003]
+	fsequel := jq.Reset().Find("movies.[0].sequels.[0].name")
+	fmt.Println("first sequel: ", fsequel) // first sequel:  The Curse of the Black Pearl
 }
 
 ```
