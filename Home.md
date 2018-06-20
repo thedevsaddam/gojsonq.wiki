@@ -27,3 +27,5 @@ func main() {
 ```
 
 Deeply nested JSON property can be grabbed easily!
+
+***Let's find more API details in [Queries page](https://github.com/thedevsaddam/gojsonq/wiki/Queries)***
