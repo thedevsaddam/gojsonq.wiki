@@ -1,6 +1,6 @@
 **Input File**:
 
-Size: 180MB
+Size: 189MB
 
 Link: https://github.com/zemirco/sf-city-lots-json
 
