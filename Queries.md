@@ -607,12 +607,12 @@ time.Sleep(time.Second)
 
 ### `Errors()`
 
-Return a list of errors occurred when processing the queries, it may helpful to debug or understand what is happening.
+Return a list of errors occurred when processing the queries, it may help to debug or understand what is happening.
 
 
 ### `Error()`
 
-Return the last occurred error, you can check any error occurred when processing the queries.
+Return the first occurred error, you can check any error occurred when processing the queries.
 
 **Example**
 
