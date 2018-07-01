@@ -204,15 +204,15 @@ fmt.Printf("%#v\n", jq.Get())
     * `>` : Check if value of given **key** in data is Greater than **val**
     * `gt` : Same as `>`
 
-    * `<` : Check if value of given **key** in data is Less than **val**
+    * `<` : Check if the value of given **key** in data is Less than **val**
 
     * `lt` : Same as `<`
 
-    * `>=` : Check if value of given **key** in data is Greater than or Equal of **val**
+    * `>=` : Check if the value of given **key** in data is Greater than or Equal of **val**
 
     * `gte` : Same as `>=`
 
-    * `<=` : Check if value of given **key** in data is Less than or Equal of **val**
+    * `<=` : Check if the value of given **key** in data is Less than or Equal of **val**
 
     * `lte` : Same as `<=`
 
@@ -220,13 +220,13 @@ fmt.Printf("%#v\n", jq.Get())
 
     * `notIn` : Check if the value of given **key** in data is not exists in given **val**. **val** should be a _Slice_ of `int/float64/string`.
 
-    * `startsWith` : Check if the value of given **key** in data starts with (has a prefix of) the given **val**. This would only works for _String_ type data and exact match.
+    * `startsWith` : Check if the value of given **key** in data starts with (has a prefix of) the given **val**. This would only work for _String_ type data and exact match.
 
-    * `endsWith` : Check if the value of given **key** in data ends with (has a suffix of) the given **val**. This would only works for _String_ type data and exact match.
+    * `endsWith` : Check if the value of given **key** in data ends with (has a suffix of) the given **val**. This would only work for _String_ type data and exact match.
 
-    * `contains` : Check if the value of given **key** in data has a substring of given **val**. This would only works for _String_ type data and loose match.
+    * `contains` : Check if the value of given **key** in data has a substring of given **val**. This would only work for _String_ type data and loose match.
 
-    * `strictContains` : Check if the value of given **key** in data has a substring of given **val**. This would only works for _String_ type data and exact match.
+    * `strictContains` : Check if the value of given **key** in data has a substring of given **val**. This would only work for _String_ type data and exact match.
 
 **example:**
 
@@ -243,6 +243,14 @@ You can add multiple _where_ conditions. It'll give the result by AND-ing betwee
 jq := gojsonq.New().File("./data.json").From("items").Where("price", ">", 500).Where("name","=", "Fujitsu")
 fmt.Printf("%#v\n", jq.Get())
 ```
+
+You can also compare **nested** property for `Where` query like:
+
+```go
+jq := gojsonq.New().Reader(r.Body).From("users").Where("address.city", "=", "LA")
+fmt.Printf("%#v\n", jq.Get())
+```
+
 ### `OrWhere(key, op, val)`
 
 Parameters of `OrWhere()` are the same as `Where()`. The only difference between `Where()` and `OrWhere()` is: condition given by the `OrWhere()` method will OR-ed the result with other conditions.
@@ -511,6 +519,13 @@ fmt.Printf("%#v\n", jq.SortBy("price").Get())
 // or in descending order
 jq := gojsonq.New().File("./data.json").From("items")
 fmt.Printf("%#v\n", jq.SortBy("price", "desc").Get())
+```
+
+You can also sort using **nested** property:
+
+```go
+jq := gojsonq.New().Reader(r.Body).From("users").SortBy("address.city")
+fmt.Printf("%#v\n", jq.Get())
 ```
 
 ### `Reset()`
