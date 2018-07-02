@@ -344,7 +344,7 @@ jq := gojsonq.New().File("./data.json").From("items")
 fmt.Printf("%#v\n", jq.Sum("price"))
 ```
 
-If the data you are aggregating slice of `int/float`, you don't need to pass the 'property' parameter.
+If the data you are aggregating is a slice of `int/float`, you don't need to pass the 'property' parameter.
 See example below:
 
 ```go
@@ -481,6 +481,13 @@ jq := gojsonq.New().File("./data.json").From("items")
 fmt.Printf("%#v\n", jq.GroupBy("price").Get())
 ```
 
+You can also group data using **nested** property:
+
+```go
+jq := gojsonq.New().Reader(r.Body).From("users").GroupBy("address.city")
+fmt.Printf("%#v\n", jq.Get())
+```
+
 ### `Sort(order)`
 
 * `order` -- If you skip the _'order'_ property the data will be by default ordered as **ascending**. You need to pass **'desc'** as the _'order'_ parameter to sort the data in **descending** order.
@@ -521,7 +528,7 @@ jq := gojsonq.New().File("./data.json").From("items")
 fmt.Printf("%#v\n", jq.SortBy("price", "desc").Get())
 ```
 
-You can also sort using **nested** property:
+You can also sort data using **nested** property:
 
 ```go
 jq := gojsonq.New().Reader(r.Body).From("users").SortBy("address.city")
