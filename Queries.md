@@ -64,6 +64,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [WhereEndsWith](#whereendswithkey-val)
 * [WhereContains](#wherecontainskey-val)
 * [WhereStrictContains](#wherestrictcontainskey-val)
+* [Limit](#limitval)
 * [Sum](#sumproperty)
 * [Count](#count)
 * [Max](#maxproperty)
@@ -330,6 +331,20 @@ This method will behave like `Where(key, "contains", val)` method call.
 * `val` -- it should be a String
 
 This method will behave like `Where(key, "strictContains", val)` method call.
+
+### `Limit(val)`
+
+* `val` -- the value should be a _integer_ number greater than Zero
+
+**example:**
+
+Let's say you want to get _2_ items from the _'items'_ node. You can do it like this:
+
+```go
+jq := gojsonq.New().File("./data.json")
+res := jq.From("items").Limit(2).Get()
+fmt.Printf("%#v\n", res)
+```
 
 ### `Sum(property)`
 
