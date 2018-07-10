@@ -184,7 +184,7 @@ fmt.Printf("%#v\n", jq.Get())
 }
 ```
 
-**Note:** You can select nested property and use **alias** to the property, see the example below:
+**Note:** You can also select nested property and use **alias** to the property, see the example below:
 
 ```go
 jq := gojsonq.New().File("./data.json").From("users").Select("id", "user.name as uname", "user.followers")
