@@ -1,6 +1,8 @@
 ### Custom JSON decoder
 
-From gojsonq version [v1.6](https://github.com/thedevsaddam/gojsonq/releases/tag/v1.6.0) custom JSON decoder can be used, inorder to use custom decoder you have to pass the decoder as `option`.
+Sometime you may prefer to use the third party _JSON decoder_ over GO's default JSON decoder.
+
+From `gojsonq` version [v1.6](https://github.com/thedevsaddam/gojsonq/releases/tag/v1.6.0) custom JSON decoder can be used, in order to use custom decoder you have to pass the decoder as `option`.
 
 See example below:
 
