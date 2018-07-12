@@ -10,8 +10,6 @@ See example below:
 package main
 
 import (
-	"fmt"
-
 	"github.com/davecgh/go-spew/spew"
 	jsoniter "github.com/json-iterator/go"
 	"github.com/pquerna/ffjson/ffjson"
