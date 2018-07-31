@@ -64,6 +64,8 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [WhereEndsWith](#whereendswithkey-val)
 * [WhereContains](#wherecontainskey-val)
 * [WhereStrictContains](#wherestrictcontainskey-val)
+* [WhereLenEqual](#wherelenequalkey-val)
+* [WhereLenNotEqual](#wherelennotequalkey-val)
 * [Limit](#limitval)
 * [Sum](#sumproperty)
 * [Count](#count)
@@ -237,6 +239,19 @@ fmt.Printf("%#v\n", jq.Get())
 
     * `strictContains` : Check if the value of given **key** in data has a substring of given **val**. This would only work for _String_ type data and exact match.
 
+    * `leneq` : For equality matching length of `string/array/map`
+
+    * `lenneq` : For not equality matching length of `string/array/map`
+
+    * `legt` : For matching length greater than value of `string/array/map`
+
+    * `lelt` : For matching length less than value of `string/array/map`
+
+    * `legte` : For matching length greater than equal value of `string/array/map`
+
+    * `lelte` : For matching length greater than equal value of `string/array/map`
+    
+
 **example:**
 
 Let's say you want to find the _'items'_ who has _price_ greater than `1200`. You can do it like this:
@@ -311,6 +326,20 @@ This method will behave like `Where(key, "=", val)` method call.
 * `val` -- it should be a `int/float64/string`
 
 This method will behave like `Where(key, "!=", val)` method call.
+
+### `WhereLenEqual(key, val)`
+
+* `key` -- the property name of the data. Note: data should be `string/array/map`
+* `val` -- it should be a `int`
+
+This method will behave like `Where(key, "leneq", val)` method call.
+
+### `WhereLenNotEqual(key, val)`
+
+* `key` -- the property name of the data. Note: data should be `string/array/map`
+* `val` -- it should be a `int`
+
+This method will behave like `Where(key, "lenneq", val)` method call.
 
 ### `WhereStartsWith(key, val)`
 
