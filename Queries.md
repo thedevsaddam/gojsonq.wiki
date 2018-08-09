@@ -243,13 +243,13 @@ fmt.Printf("%#v\n", jq.Get())
 
     * `lenneq` : For not equality matching length of `string/array/map`
 
-    * `legt` : For matching length greater than value of `string/array/map`
+    * `lengt` : For matching length greater than value of `string/array/map`
 
-    * `lelt` : For matching length less than value of `string/array/map`
+    * `lenlt` : For matching length less than value of `string/array/map`
 
-    * `legte` : For matching length greater than equal value of `string/array/map`
+    * `lengte` : For matching length greater than equal value of `string/array/map`
 
-    * `lelte` : For matching length greater than equal value of `string/array/map`
+    * `lenlte` : For matching length greater than equal value of `string/array/map`
     
 
 **example:**
