@@ -254,7 +254,7 @@ fmt.Printf("%#v\n", jq.Get())
 
 **example:**
 
-Let's say you want to find the _'items'_ who has _price_ greater than `1200`. You can do it like this:
+Let's say you want to find the _'items'_ which has _price_ greater than `1200`. You can do it like this:
 
 ```go
 jq := gojsonq.New().File("./data.json").From("items").Where("price", ">", 1200)
