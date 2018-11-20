@@ -76,6 +76,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [Last](#last)
 * [Nth](#nthindex)
 * [GroupBy](#groupbyproperty)
+* [Distinct](#distinctproperty)
 * [Sort](#sortorder)
 * [SortBy](#sortbyproperty-order)
 * [Reset](#reset)
@@ -123,7 +124,7 @@ This method will execute queries and will return the resulted data. You need to 
 
 You don't need to call `Get()` method after this. Because this method will fetch and return the data by itself.
 
-**caveat:** You can't chain further query methods after it. If you need that, you should use `From()` method.
+**Caveat:** You can't chain further query methods after it. If you need that, you should use `From()` method.
 
 **example:**
 
@@ -145,7 +146,7 @@ fmt.Printf("%#v\n", item)
 
 * `path` (optional) -- the path hierarchy of the data you want to start query from.
 
-By default, query would be started from the root of the JSON Data you've given. If you want to first move to a nested path hierarchy of the data from where you want to start your query, you would use this method. Skipping the `path` parameter or giving **'.'** as parameter will also start query from the root Data.
+By default, a query would be started from the root of the JSON Data you've given. If you want to first move to a nested path hierarchy of the data from where you want to start your query, you would use this method. Skipping the `path` parameter or giving **'.'** as a parameter will also start a query from the root Data.
 
 Difference between this method and `Find()` is that `Find()` method will return the data from the given path hierarchy. On the other hand, this method will return the Object instance, so that you can further chain query methods after it.
 
@@ -537,6 +538,28 @@ You can also group data using **nested** property:
 
 ```go
 jq := gojsonq.New().Reader(r.Body).From("users").GroupBy("address.city")
+fmt.Printf("%#v\n", jq.Get())
+```
+
+
+### `Distinct(property)`
+
+* `property` -- The property by which you want to distinct the collection.
+
+**example:**
+
+Let's say you want to distinct the _'items'_ data based on the _'price'_ property. You can do it like:
+
+
+```go
+jq := gojsonq.New().File("./data.json").From("items")
+fmt.Printf("%#v\n", jq.Distinct("price").Get())
+```
+
+You can also distinct data using **nested** property:
+
+```go
+jq := gojsonq.New().Reader(r.Body).From("users").Distinct("address.city")
 fmt.Printf("%#v\n", jq.Get())
 ```
 
