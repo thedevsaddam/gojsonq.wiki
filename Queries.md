@@ -82,6 +82,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [Reset](#reset)
 * [Only](#onlyproperties)
 * [Pluck](#pluckproperty)
+* [Out](#outdest)
 * [Macro](#macrooperator-queryfunc)
 * [Copy](#copy)
 * [Errors](#errors)
@@ -661,6 +662,25 @@ fmt.Printf("%#v\n", jq.Pluck("price"))
 **Output**
 ```go
 []interface {}{1350, 1700, 1200, 850, 850}
+```
+
+
+### `Out(dest)`
+
+* `dest` -- The dest is the user-defined type.
+
+Out write the quired data to user-defined/custom type:
+
+**Example**
+```go
+v := item{}
+gojsonq.New().File("./data.json").From("items.[0]").Out(&v)
+fmt.Printf("%#v\n", v)
+```
+
+**Output**
+```go
+main.item{ID:1, Name:"MacBook Pro 13 inch retina", Price:1350}
 ```
 
 ### `Macro(operator, QueryFunc)`
