@@ -673,6 +673,12 @@ Out write the quired data to user-defined/custom type:
 
 **Example**
 ```go
+type item struct {
+	ID    int     `json:"id"`
+	Name  string  `json:"name"`
+	Price float64 `json:"price"`
+}
+
 v := item{}
 gojsonq.New().File("./data.json").From("items.[0]").Out(&v)
 fmt.Printf("%#v\n", v)
