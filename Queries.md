@@ -667,7 +667,7 @@ fmt.Printf("%#v\n", jq.Pluck("price"))
 
 ### `Out(dest)`
 
-* `dest` -- The dest is the user-defined type.
+* `dest` -- The dest is a user-defined type.
 
 Out write the quired data to user-defined/custom type:
 
