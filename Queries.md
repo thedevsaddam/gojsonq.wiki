@@ -85,6 +85,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [Out](#outdest)
 * [Macro](#macrooperator-queryfunc)
 * [Copy](#copy)
+* [More](#more)
 * [Errors](#errors)
 * [Error](#error)
 
@@ -727,6 +728,21 @@ for i := 0; i < 10; i++ {
 }
 time.Sleep(time.Second)
 ```
+
+### `More()`
+
+More helps to start query again and again with the quried data. Basically, it isolates different query to get more controll over the data. [_>=v2.0_]
+
+**Example**
+
+```go
+jq := gojsonq.New().File("./data.json").From("arrayOuter")
+jq.WhereEqual("fieldInner", "456")
+jq.More(). //You have a collection of nodes where you can find any item from any node
+	From("[0].arrayInner").WhereEqual("field1", "def")
+fmt.Printf("%#v\n", jq.Get())
+```
+
 
 ### `Errors()`
 
