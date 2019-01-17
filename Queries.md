@@ -91,7 +91,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 
 ### `File(path)`
 
-This method takes a JSON file path as argument for further queries.
+This method takes a JSON file path as an argument for further queries.
 
 ```go
 res := gojsonq.New().File("./data.json").From("items").Get()
@@ -100,7 +100,7 @@ fmt.Printf("%#v\n", res)
 
 ### `JSONString(json)`
 
-This method takes a valid JSON string as argument for further queries.
+This method takes a valid JSON string as an argument for further queries.
 
 ```go
 res := gojsonq.New().JSONString("[19, 90.9, 7, 67.5]").Sum()
@@ -108,7 +108,7 @@ fmt.Printf("%#v\n", res)
 ```
 ### `Reader(io.Reader)`
 
-This method takes an `io.Reader` as argument to read JSON data for further queries.
+This method takes an `io.Reader` as an argument to read JSON data for further queries.
 
 ```go
 strReader := strings.NewReader("[19, 90.9, 7, 67.5]")
@@ -170,7 +170,7 @@ fmt.Printf("%#v\n", jq.Get())
 
 ### `Select(properties)`
 
-* `properties` -- The properties which you want to get in final results. It is similar to `Only` but the only difference is you can chain `Select` in any where. To get a clear idea see the example below:
+* `properties` -- The properties which you want to get in final results. It is similar to `Only` but the only difference is you can chain `Select` in anywhere. To get a clear idea see the example below:
 
 **Example**
 
@@ -761,3 +761,6 @@ res := jq.Get()
 err := jq.Error() // if err != nil do something, may show the error list using jq.Errors() method
 fmt.Printf("Error: %v\nResult: %#v\n", err, res)
 ```
+
+
+### [Back To Top](#api-for-different-queries)
