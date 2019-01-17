@@ -1,3 +1,5 @@
+![gojsonq-logo](https://github.com/thedevsaddam/gojsonq/raw/feature/logo/gojsonq.png)
+
 **[Home](https://github.com/thedevsaddam/gojsonq/wiki)**
 
 **[Configurations](https://github.com/thedevsaddam/gojsonq/wiki/Configurations)**
@@ -10,5 +12,3 @@
 
 **[Working-with-189MB-JSON-document](https://github.com/thedevsaddam/gojsonq/wiki/Working-with-189MB-JSON-document)**
 
-
-![gojsonq-logo](https://cdn.hashnode.com/res/hashnode/image/upload/w_800,c_thumb/v1528991620699/ry6YJMx-m.jpeg)
