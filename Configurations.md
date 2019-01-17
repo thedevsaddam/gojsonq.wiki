@@ -1,3 +1,7 @@
+# Configurations
+1. [Custom JSON decoder](#custom-json-decoder)
+1. [Custom Separator](#custom-separator)
+
 ### Custom JSON decoder
 
 Sometime you may prefer to use the third party _JSON decoder_ over GO's default JSON decoder.
