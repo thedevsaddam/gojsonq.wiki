@@ -41,3 +41,24 @@ func (f *ffDecoder) Decode(data []byte, v interface{}) error {
 }
 
 ```
+
+### Custom Separator
+
+You may need to use a custom separator instead of default `DOT (.)` separator. You can set a custom separator/traverser notation from `gojsonq` version [v2.0](https://github.com/thedevsaddam/gojsonq/releases/tag/v2.0.0). See the example below:
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/thedevsaddam/gojsonq"
+)
+
+func main() {
+	jq := gojsonq.New(gojsonq.SetSeparator("->")).File("./data.json")
+	res := jq.Find("items->[0]->name")
+	fmt.Printf("%#v\n", res) //Output: "MacBook Pro 13 inch retina"
+}
+
+```
