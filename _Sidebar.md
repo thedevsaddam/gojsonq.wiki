@@ -1,11 +1,11 @@
-[Home](https://github.com/thedevsaddam/gojsonq/wiki)
+**[Home](https://github.com/thedevsaddam/gojsonq/wiki)**
 
-[Configurations](https://github.com/thedevsaddam/gojsonq/wiki/Configurations)
+**[Configurations](https://github.com/thedevsaddam/gojsonq/wiki/Configurations)**
 
-[Queries](https://github.com/thedevsaddam/gojsonq/wiki/Queries)
+**[Queries](https://github.com/thedevsaddam/gojsonq/wiki/Queries)**
 
-[Benchmark](https://github.com/thedevsaddam/gojsonq/wiki/Benchmark)
+**[Benchmark](https://github.com/thedevsaddam/gojsonq/wiki/Benchmark)**
 
-[Articles](https://github.com/thedevsaddam/gojsonq/wiki/GoJOSNQ---Articles)
+**[Articles](https://github.com/thedevsaddam/gojsonq/wiki/GoJOSNQ---Articles)**
 
-[Working-with-189MB-JSON-document](https://github.com/thedevsaddam/gojsonq/wiki/Working-with-189MB-JSON-document)
+**[Working-with-189MB-JSON-document](https://github.com/thedevsaddam/gojsonq/wiki/Working-with-189MB-JSON-document)**
