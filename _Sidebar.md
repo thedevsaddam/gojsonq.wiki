@@ -1,4 +1,4 @@
-![gojsonq-logo](https://github.com/thedevsaddam/gojsonq/raw/feature/logo/gojsonq.png)
+![gojsonq-logo](https://github.com/thedevsaddam/gojsonq/blob/dev/gojsonq.png)
 
 **[Home](https://github.com/thedevsaddam/gojsonq/wiki)**
 
