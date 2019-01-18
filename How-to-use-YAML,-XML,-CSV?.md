@@ -58,7 +58,7 @@ import (
 func main() {
 	jq := gojsonq.New(gojsonq.SetDecoder(&yamlDecoder{})).File("./data.yaml")
 	jq.From("product").Where("price", "<=", 500)
-	fmt.Printf("%#v\n", jq.First())
+	fmt.Printf("%v\n", jq.First())
 }
 
 type yamlDecoder struct {
@@ -145,7 +145,7 @@ import (
 func main() {
 	jq := gojsonq.New(gojsonq.SetDecoder(&xmlDecoder{})).File("./data.xml")
 	jq.From("breakfast_menu.food").Where("calories", "=", "600")
-	fmt.Printf("%#v\n", jq.Get())
+	fmt.Printf("%v\n", jq.Get())
 }
 
 type xmlDecoder struct {
@@ -291,7 +291,7 @@ import (
 func main() {
 	jq := gojsonq.New(gojsonq.SetDecoder(&csvDecoder{})).File("./data.csv")
 	jq.WhereEqual("Title", "Can You Keep a Secret?")
-	fmt.Printf("%#v\n", jq.First())
+	fmt.Printf("%v\n", jq.First())
 }
 
 type csvDecoder struct {
