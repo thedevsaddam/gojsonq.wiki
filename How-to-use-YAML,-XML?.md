@@ -56,7 +56,6 @@ import (
 )
 
 func main() {
-
 	jq := gojsonq.New(gojsonq.SetDecoder(&yamlDecoder{})).File("./data.yaml")
 	jq.From("product").Where("price", "<=", 500)
 	fmt.Printf("%#v\n", jq.First())
@@ -144,7 +143,6 @@ import (
 )
 
 func main() {
-
 	jq := gojsonq.New(gojsonq.SetDecoder(&xmlDecoder{})).File("./data.xml")
 	jq.From("breakfast_menu.food").Where("calories", "=", "600")
 	fmt.Printf("%#v\n", jq.Get())
