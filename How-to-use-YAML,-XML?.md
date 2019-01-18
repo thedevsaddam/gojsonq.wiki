@@ -63,7 +63,10 @@ type yamlDecoder struct {
 }
 
 func (i *yamlDecoder) Decode(data []byte, v interface{}) error {
-	bb, _ := y.YAMLToJSON(data)
+	bb, err := y.YAMLToJSON(data)
+	if err != nil {
+		return err
+	}
 	return json.Unmarshal(bb, &v)
 }
 
