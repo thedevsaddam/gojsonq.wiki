@@ -1,4 +1,4 @@
-By default `gojsonq` use JSON data for query, you may use [YAML](#yml), [XML](#xml) data too.
+By default `gojsonq` use JSON data for query, you may use [YAML](#yaml), [XML](#xml) data too.
 
 ## YAML
 You can use YAML data to query using this package as it a strict superset of JSON. The `SetDecoder` option can be used to obtain this.
