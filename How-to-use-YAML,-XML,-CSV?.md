@@ -314,7 +314,37 @@ func (i *csvDecoder) Decode(data []byte, v interface{}) error {
 		}
 		mp := map[string]interface{}{}
 		for j := 0; j < len(header); j++ {
-			mp[header[j]] = rr[i][j]
+			// convert data to different types
+			// if header contains field like, ID|NUMBER,Name|String,IsStudent|BOOLEAN
+			t := strings.Split(header[j], "|")
+			var typ string
+			if len(t) > 1 {
+				typ = t[1]
+			}
+			hdr := strings.TrimSpace(t[0])
+			switch typ {
+			default:
+				mp[hdr] = rr[i][j]
+
+			case "STRING":
+				mp[hdr] = rr[i][j]
+
+			case "NUMBER":
+				if fv, err := strconv.ParseFloat(rr[i][j], 64); err == nil {
+					mp[hdr] = fv
+				} else {
+					mp[hdr] = 0.0
+				}
+
+			case "BOOLEAN":
+				if strings.ToLower(rr[i][j]) == "true" ||
+					rr[i][j] == "1" {
+					mp[hdr] = true
+				} else {
+					mp[hdr] = false
+				}
+
+			}
 		}
 		arr = append(arr, mp)
 	}
