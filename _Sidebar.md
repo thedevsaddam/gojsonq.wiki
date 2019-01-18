@@ -6,6 +6,8 @@
 
 **[Queries](https://github.com/thedevsaddam/gojsonq/wiki/Queries)**
 
+**[How to use YAML, XML?](https://github.com/thedevsaddam/gojsonq/wiki/How-to-use-YAML,-XML%3F)**
+
 **[Benchmark](https://github.com/thedevsaddam/gojsonq/wiki/Benchmark)**
 
 **[Articles](https://github.com/thedevsaddam/gojsonq/wiki/GoJOSNQ---Articles)**
