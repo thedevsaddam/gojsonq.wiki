@@ -76,7 +76,7 @@ func (i *yamlDecoder) Decode(data []byte, v interface{}) error {
 
 
 ## XML
-The `SetDecoder` option can be used to query XML data using the package like YAML.
+The `SetDecoder` option can be used to query XML data like YAML.
 
 <details><summary>Sample data (data.xml). [Data source: https://www.w3schools.com/xml/]</summary>
 <pre>
@@ -162,7 +162,7 @@ func (i *xmlDecoder) Decode(data []byte, v interface{}) error {
 ```
 
 ## CSV
-The `SetDecoder` option can be used to query CSV data using the package like YAML, XML.
+The `SetDecoder` option can be used to query CSV data like YAML, XML.
 
 <details><summary>Sample data (data.csv). [Data source: https://www.theguardian.com/news/datablog/2011/jan/01/top-100-books-of-all-time#data]</summary>
 <pre>
