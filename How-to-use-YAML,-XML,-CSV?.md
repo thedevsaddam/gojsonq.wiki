@@ -42,7 +42,7 @@ comments: "Late afternoon is best. Backup contact is Nancy Billsmer @ 338-4338.\
 </pre>
 </details>
 
-Let see an example:
+Lets see an example:
 
 ```go
 package main
