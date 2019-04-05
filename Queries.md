@@ -99,7 +99,7 @@ res := gojsonq.New().File("./data.json").From("items").Get()
 fmt.Printf("%#v\n", res)
 ```
 
-### `Fromtring(str)`
+### `FromString(str)`
 
 This method takes JSON/XML/YML/CSV string as an argument for further queries. Note: You must provide a decoder for the XML/YML/CSV
 
