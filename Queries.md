@@ -85,6 +85,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [Only](#onlyproperties)
 * [Pluck](#pluckproperty)
 * [Out](#outdest)
+* [Writer](#writeriowriter)
 * [Macro](#macrooperator-queryfunc)
 * [Copy](#copy)
 * [More](#more)
@@ -696,7 +697,7 @@ fmt.Printf("%#v\n", jq.Pluck("price"))
 
 * `dest` -- The dest is a user-defined type.
 
-Out write the quired data to user-defined/custom type:
+Out method write the quired data to user-defined/custom type:
 
 **Example**
 ```go
@@ -714,6 +715,19 @@ fmt.Printf("%#v\n", v)
 **Output**
 ```go
 main.item{ID:1, Name:"MacBook Pro 13 inch retina", Price:1350}
+```
+
+### `Writer(io.Writer)`
+
+* `io.Writer` -- The output writer where the final output will be written.
+
+Writer method write the quired data to an io.Writer:
+
+**Example**
+```go
+var b bytes.Buffer
+gojsonq.New().File("./data.json").From("items.[0]").Writer(&b)
+fmt.Printf("%#v\n", b.String())
 ```
 
 ### `Macro(operator, QueryFunc)`
