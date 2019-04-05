@@ -46,6 +46,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 **List of API:**
 
 * [File](#filepath)
+* [FromString](#fromstringstr)
 * [JSONString](#jsonstringjson)
 * [Reader](#readerioreader)
 * [Get](#get)
@@ -95,6 +96,15 @@ This method takes a JSON file path as an argument for further queries.
 
 ```go
 res := gojsonq.New().File("./data.json").From("items").Get()
+fmt.Printf("%#v\n", res)
+```
+
+### `Fromtring(str)`
+
+This method takes JSON/XML/YML/CSV string as an argument for further queries. Note: You must provide a decoder for the XML/YML/CSV
+
+```go
+res := gojsonq.New().FromString("[19, 90.9, 7, 67.5]").Sum()
 fmt.Printf("%#v\n", res)
 ```
 
