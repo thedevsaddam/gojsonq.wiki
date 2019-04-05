@@ -67,6 +67,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [WhereStrictContains](#wherestrictcontainskey-val)
 * [WhereLenEqual](#wherelenequalkey-val)
 * [WhereLenNotEqual](#wherelennotequalkey-val)
+* [Offset](#offsetval)
 * [Limit](#limitval)
 * [Sum](#sumproperty)
 * [Count](#count)
@@ -382,9 +383,24 @@ This method will behave like `Where(key, "contains", val)` method call.
 
 This method will behave like `Where(key, "strictContains", val)` method call.
 
+### `Offset(val)`
+
+* `val` -- the value should be a positive _integer_ number
+
+**example:**
+
+Let's say you want to get items from the _'items'_ node, skipping first `2` items. You can do it like this:
+
+```go
+jq := gojsonq.New().File("./data.json")
+res := jq.From("items").Offset(2).Get()
+fmt.Printf("%#v\n", res)
+```
+
+
 ### `Limit(val)`
 
-* `val` -- the value should be a _integer_ number greater than Zero
+* `val` -- the value should be an _integer_ number greater than Zero
 
 **example:**
 
