@@ -14,5 +14,5 @@
 
 **[Working-with-189MB-JSON-document](https://github.com/thedevsaddam/gojsonq/wiki/Working-with-189MB-JSON-document)**
 
-**[Chnage Logs](https://github.com/thedevsaddam/gojsonq/wiki/Change-Logs)**
+**[Change Log](https://github.com/thedevsaddam/gojsonq/wiki/Change-Log)**
 
