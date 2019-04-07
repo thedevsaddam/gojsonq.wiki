@@ -721,7 +721,7 @@ main.item{ID:1, Name:"MacBook Pro 13 inch retina", Price:1350}
 
 * `io.Writer` -- The output writer where the final output will be written.
 
-Writer method write the quired data to an io.Writer, for now the output will be encode to `JSON` by default. For next release we can add decoder for Writer:
+Writer method write the quired data to an io.Writer, for now the output will be encode to `JSON` by default. For next release we can add encoder for Writer:
 
 **Example**
 ```go
