@@ -2,13 +2,13 @@
 
 **[Home](https://github.com/thedevsaddam/gojsonq/wiki)**
 
-**[Configurations](https://github.com/thedevsaddam/gojsonq/wiki/Configurations)**
+**[Benchmark](https://github.com/thedevsaddam/gojsonq/wiki/Benchmark)**
 
-**[Queries](https://github.com/thedevsaddam/gojsonq/wiki/Queries)**
+**[Configurations](https://github.com/thedevsaddam/gojsonq/wiki/Configurations)**
 
 **[How to use YAML, XML, CSV?](https://github.com/thedevsaddam/gojsonq/wiki/How-to-use-YAML,-XML,-CSV%3F)**
 
-**[Benchmark](https://github.com/thedevsaddam/gojsonq/wiki/Benchmark)**
+**[Queries](https://github.com/thedevsaddam/gojsonq/wiki/Queries)**
 
 **[Articles](https://github.com/thedevsaddam/gojsonq/wiki/GoJOSNQ---Articles)**
 
