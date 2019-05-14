@@ -14,7 +14,7 @@ import (
 )
 
 func main() {
-	jsonStr := `{"movies":[{"name":"Pirates of the Caribbean","sequels":[{"name":"The Curse of the Black Pearl","released":2003},{"name":"Dead Men Tell No Tales","released":2017}]}]}`
+	const jsonStr = `{"movies":[{"name":"Pirates of the Caribbean","sequels":[{"name":"The Curse of the Black Pearl","released":2003},{"name":"Dead Men Tell No Tales","released":2017}]}]}`
 	jq := gojsonq.New().JSONString(jsonStr)
 
 	name := jq.Find("movies.[0].name")
