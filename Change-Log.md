@@ -1,9 +1,13 @@
+### v2.3.0
+- Add support for Result instance
+-----
+
 ### v2.2.2
-- Fix duplicate distinct method call from only method
+- Fix duplicate distinct method call from the Only method
 -----
 
 ### v2.2.1
-- Fix select attributes for First,Last & Nth methods
+- Fix select attributes for First, Last & Nth methods
 -----
 
 ### v2.2.0
