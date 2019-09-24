@@ -50,7 +50,9 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [JSONString](#jsonstringjson)
 * [Reader](#readerioreader)
 * [Get](#get)
+* [GetR](#getr)
 * [Find](#findpath)
+* [FindR](#findrpath)
 * [From](#frompath)
 * [Select](#selectproperties)
 * [Where](#wherekey-op-val)
@@ -132,6 +134,20 @@ fmt.Printf("%#v\n", res)
 
 This method will execute queries and will return the resulted data. You need to call it finally after using some query methods. [See usage in the above example](#filepath)
 
+### `GetR()`
+
+Works like `Get` method. Instead of returning `interface{}`, it returns `Result` instance to get static typed data.
+
+```go
+result, err := gojsonq.New().JSONString(jsonStr).From("prices").GetR()
+if err != nil {
+	log.Fatal(err)
+}
+prices, _ := result.Float64Slice()
+fmt.Printf("%#v\n", prices)
+```
+
+
 ### `Find(path)`
 
 * `path` -- the path hierarchy of the data you want to find.
@@ -154,6 +170,25 @@ If you want to traverse to more deep in hierarchy, you can do it like:
 ```go
 item := gojsonq.New().File("./data.json").Find("vendor.items.[0]");
 fmt.Printf("%#v\n", item)
+```
+
+### `FindR(path)`
+
+* `path` -- the path hierarchy of the data you want to find.
+
+It works like `Find` method and instead of returning `interface{}`, it returns `Result` instance which can be use to get static typed value.
+
+**example:**
+
+Let's say you want to get the value of _'items'_ property of your JSON Data. You can do it like this:
+
+```go
+result, err := gojsonq.New().JSONString(jsonStr).FindR("name.first")
+if err != nil {
+	log.Fatal(err)
+}
+name, _ := result.String()
+fmt.Printf("%#v\n", name)
 ```
 
 ### `From(path)`
