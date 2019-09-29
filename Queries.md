@@ -86,6 +86,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [Reset](#reset)
 * [Only](#onlyproperties)
 * [Pluck](#pluckproperty)
+* [PluckR](#pluckrproperty)
 * [Out](#outdest)
 * [Writer](#writeriowriter)
 * [Macro](#macrooperator-queryfunc)
@@ -728,11 +729,33 @@ fmt.Printf("%#v\n", jq.Pluck("price"))
 ```
 
 
+### `PluckR(property)`
+
+* `property` -- The property by which you want to get an array.
+
+Same as `Pluck` method, it returns `Result` instance:
+
+**Example**
+```go
+result, err := gojsonq.New().JSONString(jsonStr).From("items").PluckR("price")
+if err != nil {
+	log.Fatal(err)
+}
+prices, _ := result.Float64Slice()
+fmt.Printf("%#v\n", prices)
+```
+
+**Output**
+```go
+[]float64{1350, 1700, 1200, 850, 850}
+```
+
+
 ### `Out(dest)`
 
 * `dest` -- The dest is a user-defined type.
 
-Out method write the quired data to user-defined/custom type:
+Out method write the quried data to user-defined/custom type:
 
 **Example**
 ```go
