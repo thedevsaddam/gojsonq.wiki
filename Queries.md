@@ -88,6 +88,7 @@ Following API examples are shown based on the sample JSON data given above. To g
 * [Pluck](#pluckproperty)
 * [PluckR](#pluckrproperty)
 * [Out](#outdest)
+* [As](#asdest)
 * [Writer](#writeriowriter)
 * [Macro](#macrooperator-queryfunc)
 * [Copy](#copy)
@@ -137,7 +138,7 @@ This method will execute queries and will return the resulted data. You need to 
 
 ### `GetR()`
 
-Works like `Get` method. Instead of returning `interface{}`, it returns `Result` instance to get static typed data.
+Works like `Get` method. Instead of returning `interface{}`, it returns `Result` instance to get statically typed data.
 
 ```go
 result, err := gojsonq.New().JSONString(jsonStr).From("prices").GetR()
@@ -177,7 +178,7 @@ fmt.Printf("%#v\n", item)
 
 * `path` -- the path hierarchy of the data you want to find.
 
-It works like `Find` method and instead of returning `interface{}`, it returns `Result` instance which can be use to get static typed value.
+It works like `Find` method and instead of returning `interface{}`, it returns `Result` instance which can be used to get statically typed value.
 
 **example:**
 
@@ -653,7 +654,7 @@ fmt.Printf("%#v\n", jq.Sort("desc").Get())
 * `property` -- You need to pass the property name on which the sorting will be done.
 * `order` -- If you skip the _'order'_ property the data will be by default ordered as **ascending**. You need to pass **'desc'** as the _'order'_ parameter to sort the data in **descending** order.
 
-**Note:** This method should be used for Array of Objects. If you want to sort a plain Array you should use the **Sort()** method described earlier.
+**Note:** This method should be used for an Array of Objects. If you want to sort a plain Array you should use the **Sort()** method described earlier.
 
 **example:**
 
@@ -755,7 +756,7 @@ fmt.Printf("%#v\n", prices)
 
 * `dest` -- The dest is a user-defined type.
 
-Out method write the quried data to user-defined/custom type:
+Out method writes the queried data to user-defined/custom type:
 
 **Example**
 ```go
@@ -774,6 +775,27 @@ fmt.Printf("%#v\n", v)
 ```go
 main.item{ID:1, Name:"MacBook Pro 13 inch retina", Price:1350}
 ```
+
+### `As(dest)`
+
+* `dest` -- The dest is a pointer to the destination type, such as *int, *uint, *[]int, etc.
+
+As method set the value in result to the provided type:
+
+**Example**
+```go
+result, _ := gojsonq.New().FromString(jsonStr).From("prices").GetR() // handle error
+var prices []float32
+result.As(&prices) // handle error
+fmt.Printf("%#v\n", prices)
+```
+
+**Output**
+```go
+[]float32{2400, 2100, 1200, 400.87, 89.9, 150.1}
+```
+
+
 
 ### `Writer(io.Writer)`
 
