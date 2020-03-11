@@ -17,7 +17,7 @@ import (
 	"github.com/davecgh/go-spew/spew"
 	jsoniter "github.com/json-iterator/go"
 	"github.com/pquerna/ffjson/ffjson"
-	"github.com/thedevsaddam/gojsonq"
+	gojsonq "github.com/thedevsaddam/gojsonq/v2"
 )
 
 func main() {
@@ -56,7 +56,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/thedevsaddam/gojsonq"
+	gojsonq "github.com/thedevsaddam/gojsonq/v2"
 )
 
 func main() {
