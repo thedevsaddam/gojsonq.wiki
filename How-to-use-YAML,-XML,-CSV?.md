@@ -52,7 +52,7 @@ import (
 	"fmt"
 
 	y "github.com/ghodss/yaml"
-	"github.com/thedevsaddam/gojsonq"
+	gojsonq "github.com/thedevsaddam/gojsonq/v2"
 )
 
 func main() {
@@ -139,7 +139,7 @@ import (
 	"fmt"
 
 	xj "github.com/basgys/goxml2json"
-	"github.com/thedevsaddam/gojsonq"
+	gojsonq "github.com/thedevsaddam/gojsonq/v2"
 )
 
 func main() {
@@ -285,7 +285,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/thedevsaddam/gojsonq"
+	gojsonq "github.com/thedevsaddam/gojsonq/v2"
 )
 
 func main() {
