@@ -10,7 +10,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/thedevsaddam/gojsonq"
+	gojsonq "github.com/thedevsaddam/gojsonq/v2"
 )
 
 func main() {
